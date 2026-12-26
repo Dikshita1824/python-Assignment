@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dikshita — Python Solar System</title>
+<meta name="description" content="Explore 20 Python assignments orbiting a cosmic Solar System.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+  --ink:#f5f3ff;
+  --muted:#a5aac7;
+  --purple:#9c7cff;
+  --pink:#ff78c5;
+  --cyan:#65ddff;
+  --gold:#ffd36d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;}
+body{
+  color:var(--ink);
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(ellipse at 50% 42%,#191d46 0%,#0b0f26 48%,#050713 100%);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(circle at 20% 25%,rgba(156,124,255,.16),transparent 42%),
+    radial-gradient(circle at 80% 75%,rgba(101,221,255,.14),transparent 40%),
+    radial-gradient(circle at 50% 50%,rgba(255,120,197,.08),transparent 55%);
+}
+.stars,.stars:before,.stars:after{
+  position:fixed;
+  inset:0;
+  content:"";
+  z-index:-2;
+  pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 90px 120px,#8ce6ff,transparent),
+    radial-gradient(1.6px 1.6px at 180px 60px,#ffe6a8,transparent),
+    radial-gradient(1px 1px at 260px 190px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 340px 110px,#d8b4fe,transparent),
+    radial-gradient(1.2px 1.2px at 420px 240px,#fff,transparent);
+  background-size:480px 320px;
+  animation:twinkle 4.5s ease-in-out infinite alternate;
+}
+.stars:before{background-size:360px 260px;opacity:.6;animation-duration:6s;}
+.stars:after{background-size:620px 410px;opacity:.45;animation-duration:7.5s;}
+@keyframes twinkle{from{opacity:.3}to{opacity:.95}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse-sun{
+  0%,100%{box-shadow:0 0 36px rgba(255,211,109,.75),0 0 72px rgba(255,140,66,.45),0 0 110px rgba(255,120,197,.22)}
+  50%{box-shadow:0 0 48px rgba(255,224,130,.92),0 0 92px rgba(255,140,66,.6),0 0 135px rgba(255,120,197,.32)}
+}
+.wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px 36px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.nav{
+  width:100%;
+  height:74px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.6px;
+}
+.logo{
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  color:#070a18;
+  font-size:15px;
+  box-shadow:0 0 16px rgba(156,124,255,.55);
+}
+.pill{
+  font-size:11px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:#cfd4ff;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(18,26,53,.65);
+  backdrop-filter:blur(8px);
+  padding:7px 14px;
+  border-radius:999px;
+}
+.hero{
+  text-align:center;
+  padding:18px 0 8px;
+  max-width:680px;
+}
+.eyebrow{
+  color:#8ce6ff;
+  text-transform:uppercase;
+  letter-spacing:2.4px;
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.hero h1{
+  margin:0;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(34px,5.2vw,56px);
+  line-height:1.05;
+  letter-spacing:-1.5px;
+}
+.gradient{
+  background:linear-gradient(90deg,#ffd36d 0%,#ff78c5 45%,#65ddff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.55;
+  margin:12px auto 0;
+  max-width:560px;
+}
+.solar-wrap{
+  position:relative;
+  width:min(100%,760px);
+  height:620px;
+  margin:8px auto 0;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+.sun{
+  position:absolute;
+  z-index:2;
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#fff9d6 0%,#ffd36d 38%,#ff8c42 74%,#ff4f7b 100%);
+  color:#231300;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:1.1px;
+  line-height:1.25;
+  animation:pulse-sun 3.6s ease-in-out infinite;
+  user-select:none;
+  pointer-events:none;
+}
+.orbit-ring{
+  position:absolute;
+  border:1px solid rgba(169,183,255,.26);
+  border-radius:50%;
+  animation:orbit linear infinite;
+  transition:border-color .25s ease, box-shadow .25s ease;
+}
+.orbit-ring:hover,
+.orbit-ring.paused{
+  animation-play-state:paused !important;
+  border-color:rgba(140,230,255,.55);
+  box-shadow:0 0 22px rgba(101,221,255,.12), inset 0 0 22px rgba(101,221,255,.08);
+}
+.orbit1{width:190px;height:190px;animation-duration:22s;z-index:6;}
+.orbit2{width:285px;height:285px;animation-duration:30s;animation-direction:reverse;z-index:5;}
+.orbit3{width:380px;height:380px;animation-duration:38s;z-index:4;}
+.orbit4{width:475px;height:475px;animation-duration:46s;animation-direction:reverse;z-index:3;}
+.orbit5{width:570px;height:570px;animation-duration:54s;z-index:2;}
+
+.planet{
+  position:absolute;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:12px;
+  color:#080b18 !important;
+  box-shadow:0 0 14px var(--c), 0 0 26px color-mix(in srgb, var(--c) 55%, transparent), inset -4px -5px 10px rgba(0,0,0,.32);
+  cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease;
+  z-index:10;
+  pointer-events:auto;
+}
+.planet:hover,
+.planet:focus-visible{
+  transform:translate(-50%,-50%) scale(1.42) !important;
+  box-shadow:0 0 22px #fff, 0 0 36px var(--c);
+  outline:none;
+  z-index:20;
+}
+.orbit-ring .planet:nth-child(1){top:0;left:50%;transform:translate(-50%,-50%);}
+.orbit-ring .planet:nth-child(2){top:50%;left:100%;transform:translate(-50%,-50%);}
+.orbit-ring .planet:nth-child(3){top:100%;left:50%;transform:translate(-50%,-50%);}
+.orbit-ring .planet:nth-child(4){top:50%;left:0;transform:translate(-50%,-50%);}
+
+.floating-note{
+  position:absolute;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(18,26,53,.82);
+  backdrop-filter:blur(10px);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:11.5px;
+  font-weight:600;
+  color:#dbe2ff;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  animation:float 5s ease-in-out infinite;
+  pointer-events:none;
+  z-index:12;
+}
+.note1{top:22px;left:12px;}
+.note2{bottom:22px;right:12px;animation-delay:1.5s;}
+
+@media(max-width:680px){
+  .solar-wrap{height:440px;transform:scale(.76);transform-origin:center center;margin:-45px auto -35px;}
+  .pill{display:none;}
+  .note1,.note2{display:none;}
+}
+@media(max-width:440px){
+  .solar-wrap{transform:scale(.58);margin:-95px auto -85px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+/* mobile responsive */
+@media(max-width:680px){
+  .wrap{padding-left:16px;padding-right:16px;}
+  .solar-wrap{--p:clamp(22px,7vw,34px);--d:min(calc(100vw - 32px),600px,max(100vh,480px));--r:calc(var(--d) - var(--p));
+    width:var(--d);height:var(--d);transform:none;margin:20px auto 0;}
+  .orbit1{width:calc(var(--r) / 3);height:calc(var(--r) / 3);}
+  .orbit2{width:calc(var(--r) / 2);height:calc(var(--r) / 2);}
+  .orbit3{width:calc(var(--r) * 2 / 3);height:calc(var(--r) * 2 / 3);}
+  .orbit4{width:calc(var(--r) * 5 / 6);height:calc(var(--r) * 5 / 6);}
+  .orbit5{width:var(--r);height:var(--r);}
+  .planet{width:var(--p);height:var(--p);font-size:clamp(10px,3vw,12px);}
+  .planet::after{content:"";position:absolute;inset:-4px;border-radius:50%;}
+  .sun{width:calc(var(--r) / 3 - var(--p) - 6px);height:calc(var(--r) / 3 - var(--p) - 6px);font-size:clamp(8px,2.4vw,11px);}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="index.html"><span class="logo">✦</span> DIKSHITA <span style="color:#9c7cff">/ COSMIC PYTHON</span></a>
+    <span class="pill">20 Interactive Assignments</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">✧ Explore my coding galaxy ✧</div>
+    <h1>My Python<br><span class="gradient">Solar System.</span></h1>
+    <p>Hover over any planet or orbit to pause its rotation. Click any numbered planet (01–20) to open its full Python source code and run it live in your browser.</p>
+  </section>
+
+  <main class="solar-wrap" aria-label="Animated Solar System with 20 numbered Python assignment planets">
+    <div class="sun" aria-hidden="true">PYTHON<br>CORE</div>
+    <div class="orbit-ring orbit1" aria-label="Orbit 1"><a class="planet p1" href="assignment1.html" data-num="1" style="--c:#8eafff;background:#8eafff;color:#8eafff;" title="Planet 01: Electricity Bill Calculator (Assignment1.py)" aria-label="Open Assignment 01: Electricity Bill Calculator">01</a><a class="planet p2" href="assignment2.html" data-num="2" style="--c:#ff9b75;background:#ff9b75;color:#ff9b75;" title="Planet 02: 5-Digit Sum to Single Digit (Assignment2.py)" aria-label="Open Assignment 02: 5-Digit Sum to Single Digit">02</a><a class="planet p3" href="assignment3.html" data-num="3" style="--c:#65ddff;background:#65ddff;color:#65ddff;" title="Planet 03: Number Calculator (Prime, Perfect, Armstrong, Palindrome) (Assignment3.py)" aria-label="Open Assignment 03: Number Calculator (Prime, Perfect, Armstrong, Palindrome)">03</a><a class="planet p4" href="assignment4.html" data-num="4" style="--c:#e49cff;background:#e49cff;color:#e49cff;" title="Planet 04: String Operations Menu (Assignment4.py)" aria-label="Open Assignment 04: String Operations Menu">04</a></div><div class="orbit-ring orbit2" aria-label="Orbit 2"><a class="planet p5" href="assignment5.html" data-num="5" style="--c:#ffd36d;background:#ffd36d;color:#ffd36d;" title="Planet 05: Pattern Print Application (6 Patterns) (Assignment5.py)" aria-label="Open Assignment 05: Pattern Print Application (6 Patterns)">05</a><a class="planet p6" href="assignment6.html" data-num="6" style="--c:#6ef5bf;background:#6ef5bf;color:#6ef5bf;" title="Planet 06: List Bar Pattern Print Application (Assignment6.py)" aria-label="Open Assignment 06: List Bar Pattern Print Application">06</a><a class="planet p7" href="assignment7.html" data-num="7" style="--c:#ff78c5;background:#ff78c5;color:#ff78c5;" title="Planet 07: Shift Zeros to End of List (Assignment7.py)" aria-label="Open Assignment 07: Shift Zeros to End of List">07</a><a class="planet p8" href="assignment8.html" data-num="8" style="--c:#87f07b;background:#87f07b;color:#87f07b;" title="Planet 08: Reverse Each Word in Position (Assignment8.py)" aria-label="Open Assignment 08: Reverse Each Word in Position">08</a></div><div class="orbit-ring orbit3" aria-label="Orbit 3"><a class="planet p9" href="assignment9.html" data-num="9" style="--c:#a78bfa;background:#a78bfa;color:#a78bfa;" title="Planet 09: Rotate List by K Positions (Assignment9.py)" aria-label="Open Assignment 09: Rotate List by K Positions">09</a><a class="planet p10" href="assignment10.html" data-num="10" style="--c:#38bdf8;background:#38bdf8;color:#38bdf8;" title="Planet 10: Sum Numbers &amp; Count Words in String (Assignment10.py)" aria-label="Open Assignment 10: Sum Numbers &amp; Count Words in String">10</a><a class="planet p11" href="assignment11.html" data-num="11" style="--c:#fb923c;background:#fb923c;color:#fb923c;" title="Planet 11: Regex Validator (Email, Phone, Password) (Assignment11.py)" aria-label="Open Assignment 11: Regex Validator (Email, Phone, Password)">11</a><a class="planet p12" href="assignment12.html" data-num="12" style="--c:#f472b6;background:#f472b6;color:#f472b6;" title="Planet 12: Student Dictionary Operations (Assignment12.py)" aria-label="Open Assignment 12: Student Dictionary Operations">12</a></div><div class="orbit-ring orbit4" aria-label="Orbit 4"><a class="planet p13" href="assignment13.html" data-num="13" style="--c:#4ade80;background:#4ade80;color:#4ade80;" title="Planet 13: List Operations (Duplicate, Missing, Sort, Rotate) (Assignment13.py)" aria-label="Open Assignment 13: List Operations (Duplicate, Missing, Sort, Rotate)">13</a><a class="planet p14" href="assignment14.html" data-num="14" style="--c:#facc15;background:#facc15;color:#facc15;" title="Planet 14: String Character Position &amp; Vowels (Assignment14.py)" aria-label="Open Assignment 14: String Character Position &amp; Vowels">14</a><a class="planet p15" href="assignment15.html" data-num="15" style="--c:#2dd4bf;background:#2dd4bf;color:#2dd4bf;" title="Planet 15: Student Record File Handling (CRUD) (Assignment15.py)" aria-label="Open Assignment 15: Student Record File Handling (CRUD)">15</a><a class="planet p16" href="assignment16.html" data-num="16" style="--c:#c084fc;background:#c084fc;color:#c084fc;" title="Planet 16: State, City &amp; Pincode File Handling (CRUD) (Assignment16.py)" aria-label="Open Assignment 16: State, City &amp; Pincode File Handling (CRUD)">16</a></div><div class="orbit-ring orbit5" aria-label="Orbit 5"><a class="planet p17" href="assignment17.html" data-num="17" style="--c:#60a5fa;background:#60a5fa;color:#60a5fa;" title="Planet 17: Swastik Pattern Generator (Assignment17.py)" aria-label="Open Assignment 17: Swastik Pattern Generator">17</a><a class="planet p18" href="assignment18.html" data-num="18" style="--c:#fb7185;background:#fb7185;color:#fb7185;" title="Planet 18: Butterfly Pattern Generator (Assignment18.py)" aria-label="Open Assignment 18: Butterfly Pattern Generator">18</a><a class="planet p19" href="assignment19.html" data-num="19" style="--c:#34d399;background:#34d399;color:#34d399;" title="Planet 19: Random Password Generator (Assignment19.py)" aria-label="Open Assignment 19: Random Password Generator">19</a><a class="planet p20" href="assignment20.html" data-num="20" style="--c:#fcd34d;background:#fcd34d;color:#fcd34d;" title="Planet 20: Binary &amp; HexaDecimal Converter (Assignment20.py)" aria-label="Open Assignment 20: Binary &amp; HexaDecimal Converter">20</a></div>
+    <div class="floating-note note1">✦ 20 orbiting planets (01–20)</div>
+    <div class="floating-note note2">▶ Click any planet to view &amp; run</div>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.orbit-ring').forEach(ring => {
+  const pause = () => ring.classList.add('paused');
+  const resume = () => ring.classList.remove('paused');
+  ring.addEventListener('mouseenter', pause);
+  ring.addEventListener('mouseleave', resume);
+  ring.querySelectorAll('.planet').forEach(planet => {
+    planet.addEventListener('mouseenter', pause);
+    planet.addEventListener('mouseleave', resume);
+    planet.addEventListener('focus', pause);
+    planet.addEventListener('blur', resume);
+  });
+});
+</script>
+
+<footer style="margin-top:40px;padding:18px 12px;text-align:center;border-top:1px solid rgba(169,183,255,.18);color:#a5aac7;font:500 13px/1.7 'DM Sans',sans-serif;">© 2026 Dikshita | Dezyne Ecole College</footer>
+</body>
+</html>
