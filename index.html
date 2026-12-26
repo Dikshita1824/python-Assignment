@@ -263,13 +263,64 @@ body:before{
   .planet::after{content:"";position:absolute;inset:-4px;border-radius:50%;}
   .sun{width:calc(var(--r) / 3 - var(--p) - 6px);height:calc(var(--r) / 3 - var(--p) - 6px);font-size:clamp(8px,2.4vw,11px);}
 }
+/* one-screen layout + galaxy look */
+html,body{height:100%;}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%,#1c1650 0%,#0a0b24 50%,#02030b 100%);}
+body:before{background:
+  linear-gradient(115deg,transparent 28%,rgba(120,90,255,.13) 40%,rgba(214,190,255,.17) 50%,rgba(70,170,255,.12) 60%,transparent 74%),
+  radial-gradient(ellipse 45% 35% at 12% 18%,rgba(190,70,255,.30),transparent 70%),
+  radial-gradient(ellipse 40% 45% at 90% 80%,rgba(0,170,255,.24),transparent 70%),
+  radial-gradient(ellipse 38% 30% at 82% 12%,rgba(255,70,160,.20),transparent 70%),
+  radial-gradient(ellipse 45% 30% at 15% 92%,rgba(255,130,80,.13),transparent 70%);}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;top:12%;left:-160px;width:140px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 6px #9fdcff);opacity:0;transform:rotate(22deg);animation:shoot 7s ease-in infinite;}
+@keyframes shoot{0%,72%{opacity:0;transform:translate(0,0) rotate(22deg)}76%{opacity:1}92%,100%{opacity:0;transform:translate(75vw,30vw) rotate(22deg)}}
+.wrap{flex:1;width:100%;min-height:0;padding:0 24px;}
+.nav{flex:none;height:64px;}
+.hero{flex:none;padding:4px 0 0;}
+.solar-wrap,.wrap>.solar-wrap{container-type:size;flex:1;min-height:0;width:100%;max-width:760px;height:auto;margin:8px 0;transform:none;}
+.sun,.orbit-ring,.planet{--p:clamp(18px,6.2cqmin,34px);--r:calc(100cqmin - var(--p) - 8px);}
+.orbit1{width:calc(var(--r) / 3);height:calc(var(--r) / 3);}
+.orbit2{width:calc(var(--r) / 2);height:calc(var(--r) / 2);}
+.orbit3{width:calc(var(--r) * 2 / 3);height:calc(var(--r) * 2 / 3);}
+.orbit4{width:calc(var(--r) * 5 / 6);height:calc(var(--r) * 5 / 6);}
+.orbit5{width:var(--r);height:var(--r);}
+.planet{width:var(--p);height:var(--p);font-size:clamp(9px,2.1cqmin,12px);}
+.sun{width:min(116px,calc(var(--r) / 3 - var(--p) - 6px));height:min(116px,calc(var(--r) / 3 - var(--p) - 6px));font-size:clamp(7px,1.9cqmin,11px);}
+body>footer{flex:none;margin-top:0!important;padding:10px 12px!important;}
+@media(max-width:680px){
+  .wrap{padding:0 16px;}
+  .nav{height:54px;}
+  .brand{font-size:13px;}
+  .hero p{font-size:13px;line-height:1.45;margin-top:8px;}
+  .hero h1{font-size:clamp(28px,9vw,40px);}
+}
+@media(max-height:640px) and (orientation:portrait){
+  .hero p,.eyebrow{display:none;}
+}
+/* wide screens: title on the side */
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){
+  .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px;}
+  .nav{grid-column:1 / -1;}
+  .hero{text-align:left;align-self:center;padding:0;}
+  .hero p{margin-left:0;}
+  .solar-wrap,.wrap>.solar-wrap{max-width:none;height:100%;margin:0;}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .nav{height:44px;}
+  .hero h1{font-size:30px;}
+  .hero p{font-size:12px;margin-top:6px;}
+  .note1,.note2{display:none;}
+  body>footer{padding:4px!important;font-size:11px!important;}
+}
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <div class="wrap">
   <nav class="nav">
-    <a class="brand" href="index.html"><span class="logo">✦</span> DIKSHITA <span style="color:#9c7cff">/ COSMIC PYTHON</span></a>
+    <a class="brand" href="index.html"><span class="logo">✦</span> DIKSHITA <span style="color:#9c7cff">/ SOLAR PYTHON</span></a>
     <span class="pill">20 Interactive Assignments</span>
   </nav>
 
